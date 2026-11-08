@@ -191,3 +191,19 @@ Chrome now connects successfully to the development server on its reported port
 (3001). Korean desktop rendering and navigation to Selected Work were verified.
 English, mobile and gallery interactions remain unverified. The user explicitly
 requested committing with these remaining verification limitations.
+
+## Book metadata
+Read post_resources.metadata.isbn by post_id for book posts; normalize and deduplicate ISBN13, fetch YES24 server-side with a five-second timeout and 24-hour success cache. Show localized basic book cards immediately below the publication date, before the separator and thumbnail. Failures must not prevent reading the post. Validate lint/build and browser when credentials and data are available.
+
+## Public book resource access
+The blog uses an anon key; existing resources_read/resources_write policies only
+allow authenticated access. Add resources_public_read for anon SELECT, restricted
+to resources of published posts. Keep existing policies unchanged. Use numeric
+post IDs and log resource query error codes without credentials. Keep book cards
+immediately below the publication date. Remote migration application and browser
+verification are pending: no Supabase SQL connection or CLI is available.
+
+## YES24 add-on links
+Map addOnLink to Book.link, allowing valid HTTPS URLs without embedded credentials.
+Hide missing/invalid links without falling back to the product link. Bump the
+book cache key to v2 so previously cached product links are not reused.

@@ -59,5 +59,14 @@
       "previous": "이전 프로젝트",
       "next": "다음 프로젝트"
     }
+  },
+  "Book": {
+    "heading": "도서 정보",
+    "noCover": "표지 없음",
+    "author": "저자",
+    "publisher": "출판사",
+    "publishDate": "출간일",
+    "isbn13": "ISBN13",
+    "link": "YES24에서 보기"
   }
 }

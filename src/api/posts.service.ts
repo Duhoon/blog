@@ -20,6 +20,7 @@ type PostListRow = {
 };
 
 type PostDetailRow = PostListRow & {
+  id: number;
   brief: string | null;
   content: string;
 };
@@ -90,7 +91,7 @@ export async function getPostDetailed(
 ) {
   const { data, error } = await supabase
     .from("posts")
-    .select("slug,title,brief,content,thumbnail,published_at")
+    .select("id,slug,title,brief,content,thumbnail,published_at")
     .eq("locale", locale)
     .eq("category", category)
     .eq("slug", slug)
@@ -111,6 +112,7 @@ export async function getPostDetailed(
   const metadata = (post2html.data.frontmatter ?? {}) as Partial<PostMetadata>;
 
   return {
+    id: row.id,
     title: row.title,
     description: await getDescription(content),
     published: new Date(row.published_at),

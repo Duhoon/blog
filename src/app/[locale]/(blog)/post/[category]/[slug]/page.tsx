@@ -1,3 +1,5 @@
+import { getPostBooks } from "@/api/books.service";
+import BookCards from "@/components/book/book-cards";
 import { Metadata } from "next";
 import Link from "next/link";
 import dayjs from "dayjs";
@@ -63,11 +65,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PostPage({ params }: Props) {
   const { locale, category, slug } = await params;
-  const { title, published, content, thumbnail, tags } = await getPostDetailed(
-    locale,
-    category,
-    slug,
-  );
+  const { id, title, published, content, thumbnail, tags } =
+    await getPostDetailed(locale, category, slug);
+
+  const books = category === "book" ? await getPostBooks(id) : [];
 
   return (
     <article className="flex justify-center">
@@ -86,6 +87,7 @@ export default async function PostPage({ params }: Props) {
         <p className="text-center">
           {dayjs(published).format("MMMM DD, YYYY")}
         </p>
+        <BookCards books={books} />
         <Separator className="my-4" />
         {thumbnail ? <ResponsiveImage thumbnail={thumbnail} /> : null}
         <div dangerouslySetInnerHTML={{ __html: content }}></div>

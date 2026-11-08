@@ -59,5 +59,14 @@
       "previous": "Previous project",
       "next": "Next project"
     }
+  },
+  "Book": {
+    "heading": "Book information",
+    "noCover": "No cover",
+    "author": "Author",
+    "publisher": "Publisher",
+    "publishDate": "Publication date",
+    "isbn13": "ISBN13",
+    "link": "View on YES24"
   }
 }
