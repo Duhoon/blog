@@ -23,6 +23,7 @@ type PostDetailRow = PostListRow & {
   id: number;
   brief: string | null;
   content: string;
+  original_image?: string | null;
 };
 
 export type PostStaticParam = {
@@ -91,7 +92,7 @@ export async function getPostDetailed(
 ) {
   const { data, error } = await supabase
     .from("posts")
-    .select("id,slug,title,brief,content,thumbnail,published_at")
+    .select("*")
     .eq("locale", locale)
     .eq("category", category)
     .eq("slug", slug)
@@ -118,7 +119,7 @@ export async function getPostDetailed(
     published: new Date(row.published_at),
     tags: metadata.tags,
     content,
-    thumbnail: row.thumbnail ?? undefined,
+    originalImage: row.original_image ?? row.thumbnail ?? undefined,
   };
 }
 

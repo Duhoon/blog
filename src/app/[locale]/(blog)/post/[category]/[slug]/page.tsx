@@ -28,7 +28,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, category, slug } = await params;
 
-  const { title, description, tags, thumbnail } = await getPostDetailed(
+  const { title, description, tags, originalImage } = await getPostDetailed(
     locale,
     category,
     slug,
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     siteName: "ALROCK Blog",
     tags,
-    images: thumbnail,
+    images: originalImage,
     type: "article",
     locale: locale,
   };
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PostPage({ params }: Props) {
   const { locale, category, slug } = await params;
-  const { id, title, published, content, thumbnail, tags } =
+  const { id, title, published, content, originalImage, tags } =
     await getPostDetailed(locale, category, slug);
 
   const books = category === "book" ? await getPostBooks(id) : [];
@@ -89,7 +89,9 @@ export default async function PostPage({ params }: Props) {
         </p>
         <BookCards books={books} />
         <Separator className="my-4" />
-        {thumbnail ? <ResponsiveImage thumbnail={thumbnail} /> : null}
+        {originalImage ? (
+          <ResponsiveImage src={originalImage} alt={title} />
+        ) : null}
         <div dangerouslySetInnerHTML={{ __html: content }}></div>
       </div>
     </article>
