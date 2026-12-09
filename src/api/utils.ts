@@ -1,3 +1,4 @@
+import { toBlogImageUrl } from "@/lib/blog-images";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import remarkParse from "remark-parse";
@@ -62,6 +63,7 @@ export async function convertPostToHtml(postFile: string) {
     })
     .use(rehypeHighlight)
     .use(rehypeKatex, { output: "mathml" })
+    .use(rehypeBlogImages)
     .use(rehypeStringify)
     .process(postFile);
 
@@ -91,5 +93,22 @@ export default function remarkShiftHeading(
         ) as HeadingDepth;
       }
     });
+  };
+}
+
+function rehypeBlogImages() {
+  return (tree: MarkdownRoot) => {
+    visit(
+      tree,
+      "element",
+      (node: { tagName?: string; properties?: Record<string, unknown> }) => {
+        if (
+          node.tagName === "img" &&
+          typeof node.properties?.src === "string"
+        ) {
+          node.properties.src = toBlogImageUrl(node.properties.src);
+        }
+      },
+    );
   };
 }

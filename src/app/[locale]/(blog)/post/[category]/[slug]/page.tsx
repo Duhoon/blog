@@ -1,3 +1,4 @@
+import { blogImageOrigin } from "@/lib/blog-images";
 import { getPostBooks } from "@/api/books.service";
 import BookCards from "@/components/book/book-cards";
 import { Metadata } from "next";
@@ -34,12 +35,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     slug,
   );
 
+  const imageUrl = originalImage
+    ? new URL(originalImage, blogImageOrigin).href
+    : undefined;
+
   const openGraph: OpenGraph = {
     title,
     description,
     siteName: "ALROCK Blog",
     tags,
-    images: originalImage,
+    images: imageUrl,
     type: "article",
     locale: locale,
   };
@@ -55,6 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       title,
+      images: imageUrl,
     },
     publisher: "412ock",
     alternates: {

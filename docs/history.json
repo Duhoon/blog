@@ -1,0 +1,16 @@
+[
+  {
+    "date": "2026-12-09",
+    "prompts": [
+      "그럼 그렇게 변경해줘"
+    ],
+    "context": "Serve Supabase images through the existing blog domain without changing Vercel DNS or buying Supabase Custom Domains.",
+    "summary": "Added a fixed-origin streaming /images/... proxy with GET/HEAD, a response-header allowlist that omits upstream X-Robots-Tag/cookies, cache controls, path validation, timeouts, image content validation and error handling. Mapped list thumbnails, post originals, Markdown image elements and absolute OG/Twitter image URLs at render time while retaining existing storage URLs. Excluded image routes from locale middleware.",
+    "validation": [
+      "pnpm test:images: 7 cases passed",
+      "Local production HTTP checks: live image GET/HEAD 200, exact source-byte match, no upstream robots header or locale redirect",
+      "Post OG/Twitter and image src use blog paths; Korean and English lists return 200",
+      "No DNS or database changes; production deployment not performed"
+    ]
+  }
+]

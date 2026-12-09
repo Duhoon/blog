@@ -1,5 +1,7 @@
 import "server-only";
 
+import { toBlogImageUrl } from "@/lib/blog-images";
+
 import { notFound } from "next/navigation";
 import { convertPostToHtml, getDescription } from "./utils";
 import {
@@ -119,7 +121,7 @@ export async function getPostDetailed(
     published: new Date(row.published_at),
     tags: metadata.tags,
     content,
-    originalImage: row.original_image ?? row.thumbnail ?? undefined,
+    originalImage: toBlogImageUrl(row.original_image ?? row.thumbnail),
   };
 }
 
@@ -173,7 +175,7 @@ function mapPostListRow(row: PostListRow): PostList {
     slug: row.slug,
     title: row.title,
     category: row.category,
-    thumbnail: row.thumbnail ?? undefined,
+    thumbnail: toBlogImageUrl(row.thumbnail),
     published: new Date(row.published_at),
   };
 }
