@@ -219,3 +219,12 @@ redirect. Browser interaction and visual checks were not performed. Fresh audit
 reports zero next advisories (previously 36); total advisories decreased from 150
 to 114. Other package advisories remain outside this update. pnpm reported ignored
 existing dependency build scripts; compilation and runtime smoke checks passed.
+
+## Remove vulnerable tar via Tailwind
+Update tailwindcss and @tailwindcss/postcss together to exact 4.3.5. Verify tar
+removal, audit, lint, build, image tests, and localized desktop/mobile rendering.
+Preserve other direct dependencies and the original audit report.
+Validation: lint, seven image tests, and production build (58 pages) passed.
+pnpm why tar returns no dependency; fresh audit has zero tar advisories and 85
+total (previously 114). Browser visual validation is blocked because the browser
+access host is unavailable; commit is deferred pending visual verification.
