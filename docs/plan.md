@@ -207,3 +207,15 @@ verification are pending: no Supabase SQL connection or CLI is available.
 Map addOnLink to Book.link, allowing valid HTTPS URLs without embedded credentials.
 Hide missing/invalid links without falling back to the product link. Bump the
 book cache key to v2 so previously cached product links are not reused.
+
+## Next.js security update
+Pin next and eslint-config-next to 15.5.29 with pnpm, preserving React and
+next-intl. Keep the original audit report and yarn.lock unchanged. Validate lint,
+production build, image tests, localized routes, and a fresh audit before committing.
+Validation: lint, all seven image tests, and production build (58 pages) passed.
+The build required network access for existing Supabase data. HTTP smoke checks
+passed for Korean/English home, list, and representative post routes, plus locale
+redirect. Browser interaction and visual checks were not performed. Fresh audit
+reports zero next advisories (previously 36); total advisories decreased from 150
+to 114. Other package advisories remain outside this update. pnpm reported ignored
+existing dependency build scripts; compilation and runtime smoke checks passed.
