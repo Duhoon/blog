@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "test:images": "node --test tests/image-proxy.test.mjs",
-    "test:markdown": "node --test tests/markdown.test.mjs"
+    "test:markdown": "node --test tests/markdown.test.mjs",
+    "test:home": "node --test tests/home-posts.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.10",

@@ -1,7 +1,21 @@
-export default async function Home() {
-  return (
-    <div className="flex min-h-0 w-full flex-1 items-center justify-center">
-      <h1 className={"text-2xl lg:text-[128px] font-bold"}>412ock Blog</h1>
-    </div>
-  );
+import { getHomePosts } from "@/api/posts.service";
+import HomePostColumns from "@/components/home/home-post-columns";
+import type { HomePost } from "@/lib/home-posts";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  let posts: HomePost[] = [];
+  let failed = false;
+  try {
+    posts = await getHomePosts(locale);
+  } catch {
+    failed = true;
+  }
+  return <HomePostColumns posts={posts} failed={failed} locale={locale} />;
 }

@@ -68,5 +68,21 @@
     "publishDate": "Publication date",
     "isbn13": "ISBN13",
     "link": "View on YES24"
+  },
+  "Home": {
+    "title": "Explore random posts",
+    "allPosts": "View all posts",
+    "pause": "Pause all",
+    "resume": "Resume all",
+    "column": "Post column {number}",
+    "noImage": "No image",
+    "empty": "No published posts yet.",
+    "error": "Unable to load posts. Please try again shortly.",
+    "retry": "Try again",
+    "categories": {
+      "book": "Books",
+      "movie": "Movies",
+      "development": "Development"
+    }
   }
 }

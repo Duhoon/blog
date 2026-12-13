@@ -68,5 +68,21 @@
     "publishDate": "출간일",
     "isbn13": "ISBN13",
     "link": "YES24에서 보기"
+  },
+  "Home": {
+    "title": "랜덤 포스트 둘러보기",
+    "allPosts": "전체 글 보기",
+    "pause": "모두 일시정지",
+    "resume": "모두 재생",
+    "column": "포스트 {number}열",
+    "noImage": "이미지 없음",
+    "empty": "아직 공개된 글이 없습니다.",
+    "error": "글을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "retry": "다시 시도",
+    "categories": {
+      "book": "책",
+      "movie": "영화",
+      "development": "개발"
+    }
   }
 }

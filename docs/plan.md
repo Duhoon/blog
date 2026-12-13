@@ -275,3 +275,24 @@ English home/list/post/portfolio HTML and CSS, cookie-based locale redirects,
 and decodable optimized WebP. Browser visual interaction was not performed.
 Use Node.js 24 (tested); shadcn requires >=20.18.1 and minimatch supports Node 20
 or >=22. Original audit_report.json and yarn.lock were left untouched.
+
+## Random post columns on home
+Replace the large home title with thumbnail/title/category cards. Sample up to 30
+unique published posts in the active locale on each client mount. Use one/two/
+three columns at mobile/md/lg, down/up/down at 20px/s, pausing only the hovered
+column plus a persistent global pause button. Reuse shadcn primitives and Tailwind;
+use Web Animations API with measured repeat groups and ResizeObserver. Keyboard
+focus and reduced motion use static scrollable originals; clones are aria-hidden
+and excluded from tab order. Handle empty/error/few posts and broken images.
+Validate selection/partition logic, lint/build/existing tests, both locales and
+browser motion/responsive/accessibility before committing; defer commit if browser
+verification is blocked. No new dependency or regenerated component is needed.
+Validation passed: lint, production build (58 pages), four new sampling/partition
+unit tests, seven image tests and four Markdown tests. Native Chrome verification
+covered both locales in production and pnpm dev, desktop three columns, 820px
+two columns and 400px one column, opposite travel directions, hover-only pause
+and resume, global pause, keyboard focus revealing original cards, keyboard and
+pointer navigation to posts, reduced-motion static originals, and image fallbacks.
+External Firebase images returning 402 use the designed placeholder; existing
+local Vercel analytics warnings were unrelated. Browser integration was unavailable
+but native Chrome access worked. No dependency or styling library was added.

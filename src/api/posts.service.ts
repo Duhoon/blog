@@ -12,6 +12,35 @@ import {
 } from "./post";
 import { PostCategory } from "./constants";
 import { supabase } from "./supabase.server";
+import type { HomePost } from "@/lib/home-posts";
+
+export async function getHomePosts(locale: string): Promise<HomePost[]> {
+  const posts: HomePost[] = [];
+  const batchSize = 1000;
+  for (let from = 0; ; from += batchSize) {
+    const { data, error } = await supabase
+      .from("posts")
+      .select("slug,title,category,thumbnail")
+      .eq("locale", locale)
+      .eq("is_published", true)
+      .in("category", [...PostCategory])
+      .order("published_at", { ascending: false })
+      .order("category")
+      .order("slug")
+      .range(from, from + batchSize - 1);
+    if (error) throw new Error(error.message);
+    const rows = data ?? [];
+    posts.push(
+      ...rows.map((row) => ({
+        slug: row.slug,
+        title: row.title,
+        category: row.category as PostCategoryType,
+        thumbnail: toBlogImageUrl(row.thumbnail),
+      })),
+    );
+    if (rows.length < batchSize) return posts;
+  }
+}
 
 type PostListRow = {
   slug: string;
