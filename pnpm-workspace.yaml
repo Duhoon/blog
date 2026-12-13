@@ -1,2 +1,8 @@
 overrides:
   next>sharp: 0.35.5
+  next>postcss: 8.5.35
+  '@ts-morph/common>minimatch': 11.0.10
+  '@typescript-eslint/parser': 8.75.0
+  '@typescript-eslint/eslint-plugin': 8.75.0
+  'minimatch@^3.1.2': 3.1.5
+  katex: 0.18.2

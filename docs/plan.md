@@ -255,3 +255,23 @@ Lint, seven image tests, production build (58 pages), Korean/English home/list/
 representative Markdown post HTTP and HTML checks, and a decodable 64px WebP
 from the Next.js optimizer using sharp 0.35.5 all passed. No UI changes were made;
 browser visual interaction checks were not performed. Original audit untouched.
+
+## Remaining dependency vulnerabilities
+Keep Next.js 15; move shadcn 4.24.1 into development dependencies, pin next-intl
+4.9.2 and katex 0.18.2. Update TypeScript ESLint to 8.75.0 and minimatch v3 to
+3.1.5. Scope minimatch 11.0.8 to ts-morph and PostCSS 8.5.35 to Next.js; unify
+KaTeX at 0.18.2 while preserving the sharp override. Verify audit zero, lint,
+build, image tests, localized routes, CLI configuration/file globbing, CSS source
+maps and MathML regression tests before committing. No component regeneration.
+Final minimatch override is 11.0.10: audit discovered a new Low advisory affecting
+11.0.8 during implementation. Final audit: 27 -> 0 findings across all severities,
+including development dependencies. Old MCP SDK and zod v3 paths were removed
+by the shadcn upgrade. Next.js remains 15.5.29; no application source changed.
+Validation passed: lint, seven image tests, four new Markdown/MathML regression
+tests (inline/display math, fractions/matrices, malformed input, trust limits),
+production build (58 pages), shadcn version/help/info, ts-morph temporary file
+globbing/TypeScript parse, Next PostCSS parse/transform/source maps, Korean and
+English home/list/post/portfolio HTML and CSS, cookie-based locale redirects,
+and decodable optimized WebP. Browser visual interaction was not performed.
+Use Node.js 24 (tested); shadcn requires >=20.18.1 and minimatch supports Node 20
+or >=22. Original audit_report.json and yarn.lock were left untouched.
