@@ -238,3 +238,20 @@ Validation passed: lint, seven image tests, production build (58 pages), native
 sharp 0.35.5 resolution from Next.js, PNG/JPEG/WebP/AVIF conversion to width 64,
 and HTTP optimizer returning decodable 64px WebP (200). Audit: sharp advisories
 3 -> 0, total 85 -> 82. No application code or image configuration changed.
+
+## Batch transitive dependency security update
+Update cross-spawn, proxy-addr, js-yaml, brace-expansion, flatted, picomatch, ajv,
+@humanfs/node, body-parser, qs, path-to-regexp (v8), diff, ws,
+mdast-util-to-hast, yaml, source-map-js, nanoid, browserslist,
+baseline-browser-mapping and @babel/core within declared dependency ranges.
+Preserve direct versions, sharp override and application code; no new overrides
+or forced major upgrades. Compare audit before/after, run lint/build/image tests,
+and verify localized pages and the image optimizer before one scoped commit.
+Validation: all 20 target packages now have zero audit advisories; 55 findings
+removed. Total 82 -> 27 (Critical 2 -> 0, High 47 -> 18, Moderate 28 -> 8,
+Low 5 -> 1). Remaining findings belong only to MCP SDK, minimatch, postcss,
+next-intl, katex and zod. Direct declarations and sharp override are unchanged.
+Lint, seven image tests, production build (58 pages), Korean/English home/list/
+representative Markdown post HTTP and HTML checks, and a decodable 64px WebP
+from the Next.js optimizer using sharp 0.35.5 all passed. No UI changes were made;
+browser visual interaction checks were not performed. Original audit untouched.
