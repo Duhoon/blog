@@ -228,3 +228,13 @@ Validation: lint, seven image tests, and production build (58 pages) passed.
 pnpm why tar returns no dependency; fresh audit has zero tar advisories and 85
 total (previously 114). Browser visual validation is blocked because the browser
 access host is unavailable; commit is deferred pending visual verification.
+
+## Sharp security update
+Pin next>sharp to 0.35.5 with a scoped pnpm override. Update native binaries and
+libvips; verify actual Next.js resolution, four image formats, the optimizer HTTP
+endpoint, lint, build, image tests and audit before committing. Requires Node
+>=20.9.0; local Node 24 qualifies. Deployment runtime must satisfy this minimum.
+Validation passed: lint, seven image tests, production build (58 pages), native
+sharp 0.35.5 resolution from Next.js, PNG/JPEG/WebP/AVIF conversion to width 64,
+and HTTP optimizer returning decodable 64px WebP (200). Audit: sharp advisories
+3 -> 0, total 85 -> 82. No application code or image configuration changed.
